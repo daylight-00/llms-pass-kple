@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: "Please cite the journal article and identify the software version you used."
+type: software
+title: "Scoring and analysis code for large language models on the Korean Pharmacist Licensing Examination"
+authors:
+  - family-names: Jang
+    given-names: David Hyunyoo
+    affiliation: "College of Pharmacy, Seoul National University"
+    orcid: "https://orcid.org/0009-0000-1474-1393"
+repository-code: "https://github.com/daylight-00/llms-pass-kple"
+license: MIT
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.15209032"
+    description: "Zenodo concept DOI for all software releases"
+preferred-citation:
+  type: article
+  title: "Proprietary and open-source large language models on the Korean Pharmacist Licensing Examination: a comparative benchmarking study"
+  authors:
+    - family-names: Jang
+      given-names: David Hyunyoo
+      orcid: "https://orcid.org/0009-0000-1474-1393"
+    - family-names: Lee
+      given-names: Juyong
+      orcid: "https://orcid.org/0000-0003-1174-4358"
+  journal: "BMC Medical Education"
+  year: 2026
+  doi: "10.1186/s12909-026-11130-9"

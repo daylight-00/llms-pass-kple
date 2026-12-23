@@ -1,40 +1,61 @@
-# Proprietary and Open-Source Large Language Models on the Korean Pharmacist Licensing Examination: A Comparative Benchmarking Study
+# Large language models on the Korean Pharmacist Licensing Examination
 
-![Image](https://github.com/user-attachments/assets/eb4f4797-8059-4707-b845-122a1aeea2b0)
-[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.15209033.svg)](https://doi.org/10.5281/zenodo.15209033)
+[Journal article](https://doi.org/10.1186/s12909-026-11130-9) · [Code archive on Zenodo](https://doi.org/10.5281/zenodo.15209032) · [Data on Harvard Dataverse](https://doi.org/10.7910/DVN/YCXPT5) · [Preprint](https://doi.org/10.1101/2025.04.15.25325584)
 
-This repository contains the code, data, and evaluation scripts used to benchmark large language models on the Korean Pharmacist Licensing Examination (KPLE), as described in our paper:  
-*"Proprietary and Open-Source Large Language Models on the Korean Pharmacist Licensing Examination: A Comparative Benchmarking Study."*  
-📄 [Read the full paper](https://www.medrxiv.org/content/10.1101/2025.04.15.25325584)
+This repository accompanies a comparison of 27 language models on the 2019–2024 Korean Pharmacist Licensing Examination (KPLE). Each model took six exams in Korean and six in English translation. You can score the saved responses and generate the study figures locally without an API key, model weights or a GPU.
 
-#### Note
-Due to copyright restrictions, the original KPLE datasets and processed exam texts are **not included** in this repository. However, the original questions can be accessed through the [KHPLEI official website](https://www.kuksiwon.or.kr/CollectOfQuestions/brd/m_116/list.do). All datasets used in this study were derived from the official KPLE exams. We provide code for extracting, translating, and preprocessing these datasets from the original source.
+## Reproduce the analysis
 
-## Abstract
-### Background
-Large language models (LLMs) have shown remarkable advancements in natural language processing, with increasing interest in their ability to handle tasks requiring expert-level knowledge. While previous studies have evaluated specific LLM models on pharmacist licensing examinations, comprehensive benchmarking across diverse model architectures, sizes, and generations remains limited. This study addresses this gap by systematically evaluating LLM capabilities on the Korean Pharmacist Licensing Examination (KPLE), a high-stakes professional certification test.
+From the repository root, run the following commands in a Linux shell with Python 3.13.
 
-### Methods
-We conducted a comprehensive benchmark of 27 LLMs, spanning proprietary models (GPT, Claude, Gemini, PaLM series) and open-source models across three size categories (small: 4-10B, medium: 14-35B, large: 70-104B parameters), using both original Korean and English-translated KPLE examinations from 2019 to 2024. Models were evaluated using accuracy-based and score-based metrics, with systematic analysis of subject-specific performance, temporal progression, cross-linguistic capabilities, and item-level difficulty patterns.
+```sh
+python3.13 -m venv .venv
+. .venv/bin/activate
+python -m pip install -r requirements-analysis.txt
+python reproduce.py
+```
 
-### Results
-![Image](3_plot/.plot/1-combined.svg)
+The runner executes the scoring and plotting notebooks in a temporary directory. It checks both answer keys against the 2,100 item records, compares 228 score tables, the merged results, six filtered tables and the item classifications with the archive, then saves nine PDFs in `build/figures/`. The expected pass counts are **107 of 162** exams in English and **68 of 162** in Korean. To keep previous results, choose a new directory with `python reproduce.py --output build/second-run`.
 
-Seven models achieved passing scores across all six examination years in both languages, demonstrating substantial progress in LLM capabilities. The top-performing model, Claude 3.5 Sonnet, ranked in the top 12\% of human examinees. Temporal analysis revealed rapid improvement, particularly among open-source models, with performance gaps narrowing considerably over the 12-month study period. Parameter size correlated with performance following a logarithmic relationship, though recent architectural innovations enabled smaller models to outperform larger predecessors. Cross-linguistic evaluation showed reduced performance disparities in newer models. Subject-level analysis identified consistent strengths in memorization-intensive topics (Biopharmacy) and weaknesses in domains requiring complex calculations (Physical Pharmacy, Pharmaceutical Analysis) and region-specific knowledge (Medical Health Legislation, Pharmaceutical Quality Science).
+The pinned packages describe a tested reproduction environment. PDF layout can vary with the rendering environment. These checks measure agreement with the archived analysis. They do not test the validity of the statistical methods.
 
-### Conclusion
-This comprehensive benchmarking study demonstrates that current LLMs can successfully pass the KPLE, with capabilities spanning diverse model architectures and sizes. Performance improvements are driven by multiple factors including parameter scaling, architectural innovations, enhanced multilingual training data, and fine-tuning strategies. Models excel in memorization and language comprehension but show limitations in complex reasoning and nation-specific knowledge domains. These findings highlight opportunities for targeted improvement through domain-specific fine-tuning and specialized training. While LLMs cannot substitute for human pharmacists, they show promise as complementary tools for education, decision support, and administrative tasks. Future development should focus on addressing identified weaknesses while leveraging the distinct advantages of both proprietary and open-source approaches to ensure safe and effective pharmaceutical applications.
+## Files and model groups
+
+- `0_data/` contains item metadata, answer keys, model selection flags, human reference scores and preparation scripts.
+- `1_run/output/` contains 76 response files for 38 model entries in two languages. The historical inference scripts are separate from the reproduction workflow.
+- `2_analyze/` contains the file mapping, scoring notebooks and archived tables. In [model_info.csv](0_data/model_info.csv), `Scoring` selects the 27 study models. `Scoring2` selects the 24 models in Figure 3. `High` and `Low` each select 11 models.
+- `3_plot/` contains the plotting notebooks and archived figure files.
+
+| Figure | Source | Output PDF |
+| --- | --- | --- |
+| 1 | `3_plot/plot1.ipynb` | `1-combined.pdf` |
+| 2 | `3_plot/plot2.ipynb` | `2-dist_over_time_all.pdf` |
+| 3 | `3_plot/plot3.ipynb` | `3-combined.pdf` |
+| 4 | `3_plot/plot4.ipynb` | `4-combined.pdf` |
+| 5 | `3_plot/plot5.ipynb` | `5-combined_high.pdf` |
+| 6 | `3_plot/plot5.ipynb` | `6-subject_difficulty_compare.pdf` |
+| S1 | `3_plot/plot2.ipynb` | `2-combined.pdf` |
+| S2 | `3_plot/plot5.ipynb` | `5-combined_low.pdf` |
+| S3 | `2_analyze/2-contamination-annual.py` | `7-annual_high.pdf` |
+
+Figure 3 reads the archived unedited-item tables. The runner checks them against the tables computed from the responses. In Figure 4c–d, the original notebook assigns edited-item flags by row position after sorting and retains the first value for repeated question numbers within each topic. This aggregation does not preserve unique item identifiers across years. For Figures 5 and S2, the notebook assigns easy, medium and hard to 9–11, 5–8 and 0–4 correct responses out of 11, respectively.
+
+## Access and licensing
+
+The original questions and processed exam texts are excluded for copyright reasons. Consult the [Korea Health Personnel Licensing Examination Institute](https://www.kuksiwon.or.kr/CollectOfQuestions/brd/m_116/list.do) for the source exams. The [MIT license](LICENSE) covers the code. See the data record and journal article for their respective terms.
 
 ## Citation
-If you use this code or dataset in your work, please cite:
+
+David Hyunyoo Jang and Juyong Lee. [Proprietary and open-source large language models on the Korean Pharmacist Licensing Examination: a comparative benchmarking study](https://doi.org/10.1186/s12909-026-11130-9). *BMC Medical Education* (2026).
 
 ```bibtex
-@article{jang2025kple,
-  title     = {Proprietary and Open-Source Large Language Models on the Korean Pharmacist Licensing Examination: A Comparative Benchmarking Study},
-  author    = {Jang, David Hyunyoo and Lee, Juyong},
-  journal   = {medRxiv},
-  year      = {2025},
-  publisher = {Cold Spring Harbor Laboratory Press},
-  doi       = {10.1101/2025.04.15.25325584}
+@article{Jang2026KPLE,
+  author  = {Jang, David Hyunyoo and Lee, Juyong},
+  title   = {Proprietary and open-source large language models on the {Korean Pharmacist Licensing Examination}: a comparative benchmarking study},
+  journal = {BMC Medical Education},
+  year    = {2026},
+  doi     = {10.1186/s12909-026-11130-9}
 }
 ```
+
+For reproducible software citations, include the commit or the DOI of the release you used. The [Zenodo concept DOI](https://doi.org/10.5281/zenodo.15209032) groups all archived releases. See the [changelog](CHANGELOG.md) for differences between versions.

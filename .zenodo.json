@@ -1,0 +1,27 @@
+{
+  "title": "Scoring and analysis code for large language models on the Korean Pharmacist Licensing Examination",
+  "description": "Scripts, archived model responses and score tables for the 2019–2024 Korean Pharmacist Licensing Examination benchmark. The analysis workflow scores saved Korean and English responses and generates six main and three supplementary figures. Exam texts are excluded.",
+  "creators": [
+    {
+      "name": "Jang, David Hyunyoo",
+      "affiliation": "College of Pharmacy, Seoul National University",
+      "orcid": "0009-0000-1474-1393"
+    }
+  ],
+  "license": "mit",
+  "access_right": "open",
+  "upload_type": "software",
+  "keywords": ["pharmacy", "medical education", "large language models", "KPLE", "benchmarking"],
+  "related_identifiers": [
+    {
+      "identifier": "https://doi.org/10.1186/s12909-026-11130-9",
+      "relation": "isSupplementTo",
+      "resource_type": "publication-article"
+    },
+    {
+      "identifier": "https://doi.org/10.7910/DVN/YCXPT5",
+      "relation": "references",
+      "resource_type": "dataset"
+    }
+  ]
+}
